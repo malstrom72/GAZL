@@ -503,15 +503,15 @@ sources and validate them without leaving the `output/` directory:
 ```bash
 cd output
 ./NuXJS impala.nuxjs.js ../tests/impala/sources/calc.impala calc.gazl 0x4d2 calc.impala
-./NuXJS impala.nuxjs.js ../tests/impala/sources/multitap_code.impala multitap.gazl 0x4d2 multitap_code.impala
-bash ../tools/gazl-validate.sh calc.gazl multitap.gazl
+./NuXJS impala.nuxjs.js ../tests/impala/sources/pong_code.impala pong.gazl 0x4d2 pong_code.impala
+bash ../tools/gazl-validate.sh calc.gazl pong.gazl
 ```
 
 From the repository root, run the validator directly on any already
 compiled files:
 
 ```bash
-bash tools/gazl-validate.sh output/calc.gazl output/multitap.gazl
+bash tools/gazl-validate.sh output/calc.gazl output/pong.gazl
 ```
 
 The validator reports mismatched signatures as errors by default. Pass
