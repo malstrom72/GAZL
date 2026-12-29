@@ -5,15 +5,11 @@ The corpus has two tiers:
 
 - **`golden/` + `sources/`** - the RELEASED firmware set, recovered from the official `.p8bank` banks and
   verified against them byte-for-byte: 13 firmwares, each as the exact SHIPPED build (`golden/<name>_code.gazl`)
-  plus its Impala source (`sources/<name>_code.impala`, consistent names). Notable provenance:
-  `js80rmx_code.impala` is the dev-named "hexynt", `vortex_code.impala` is "eggtones5min" (final source was
-  never saved under the release name), `reciter_code.impala` is "sam" (SAM, the Software Automatic Mouth -
-  its header said "Bitbox" for a decade, which is why it was lost). `specular_code.gazl` is the shipped
-  `specularFull` build. NOTE: two sources no longer compile with the current Impala compiler
-  (stricter checking since their era): `vortex_code.impala` (int/float argument) and `ringmod_code.impala`
-  (argument-count check). The era-correct Pika toolchain is preserved with the work archive; the shipped
-  `golden/` builds are unaffected.
-- **`tests/impala/golden/`** - dev/test firmwares (crash repros, miditest, phaser, verber8, mod-patch tests,
+  and, for nine of them, its Impala source (`sources/<name>_code.impala`, consistent names). `js80rmx`,
+  `reciter`, `specular` and `vortex` have no source here. NOTE: `ringmod_code.impala` no longer compiles with
+  the current Impala compiler (stricter argument-count check since its era). The era-correct Pika toolchain is
+  preserved with the work archive; the shipped `golden/` builds are unaffected.
+- **`tests/impala/golden/`** - dev/test firmwares (crash repros, miditest, mod-patch tests,
   ...) that never shipped; the checker covers those too.
 
 The host that a firmware needs (constants, delay-line memory, per-sample driver, and the
